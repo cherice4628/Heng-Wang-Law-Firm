@@ -849,13 +849,33 @@ const obs = new IntersectionObserver((entries) => {
 reveals.forEach(el => obs.observe(el));
 
 // Form submit
+// Form submit
 function submitForm() {
   const name = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
-  if (!name || !phone) { alert('请填写姓名和联系电话。'); return; }
-  document.getElementById('contactForm').style.display = 'none';
-  const suc = document.getElementById('form-success');
-  suc.style.display = 'block';
+  
+  if (!name || !phone) {
+    alert('请填写姓名和联系电话。');
+    return;
+  }
+
+  // 使用 FormData 异步悄悄发送给 Google Form，完全不破坏你原本的网页样式
+  const formData = new FormData();
+  formData.append('entry.2005620554', name); // 姓名 ID
+  
+  formData.append('entry.1166974658', phone);
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSeAqvERi9VFP7VpZFJ-VJWWCs6K7cKJiqYhs710uQjIH5ddfA/formResponse', {
+    method: 'POST',
+    body: formData,
+    mode: 'no-cors' // 允许跨域提交给 Google
+  }).then(() => {
+    // 提交成功后，显示你原本做好的漂亮成功提示
+    document.getElementById('contactForm').style.display = 'none';
+    const suc = document.getElementById('form-success');
+    suc.style.display = 'block';
+  }).catch(err => {
+    alert('提交失败，请稍后再试。');
+  });
 }
 </script>
 </body>
