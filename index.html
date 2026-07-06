@@ -759,35 +759,41 @@ function runCalculation() {
         </div>
       </div>
       <div class="reveal reveal-delay-2">
-        <div class="contact-form" id="contactForm">
-          <div class="form-group">
-            <label>您的姓名 Name</label>
-            <input type="text" id="name" placeholder="请输入您的姓名">
-          </div>
-          <div class="form-group">
-            <label>联系电话 Phone</label>
-            <input type="tel" id="phone" placeholder="+60 XX-XXX XXXX">
-          </div>
-          <div class="form-group">
-            <label>电邮 Email</label>
-            <input type="email" id="email" placeholder="your@email.com">
-          </div>
-          <div class="form-group">
-            <label>咨询类别 Service Area</label>
-            <select id="service">
-              <option value="">请选择服务类别</option>
-              <option>民事诉讼</option>
-              <option>房产与地产</option>
-              <option>公司与商业法务</option>
-              <option>家事与离婚</option>
-              <option>遗嘱与遗产规划</option>
-              <option>刑事辩护</option>
-              <option>劳资与雇佣</option>
-              <option>债务与破产</option>
-              <option>翻译与认证</option>
-              <option>公司秘书与商标</option>
-              <option>其他</option>
-            </select>
+        <form class="contact-form" id="contactForm" onsubmit="event.preventDefault(); submitForm();" style="background: none; padding: 0; box-shadow: none;">
+            <div class="form-group">
+              <label for="name">您的姓名 Name</label>
+              <input type="text" id="name" name="entry.2005620554" required placeholder="请输入您的姓名">
+            </div>
+            <div class="form-group">
+              <label for="phone">联系电话 Phone</label>
+              <input type="tel" id="phone" name="entry.1166974658" required placeholder="+60 XX-XXX XXXX">
+            </div>
+            <div class="form-group">
+              <label for="email">电邮 Email</label>
+              <input type="email" id="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label for="service">咨询类别 Service Area</label>
+              <select id="service">
+                <option value="">请选择服务类别</option>
+                <option>民事诉讼</option>
+                <option>房产与地产</option>
+                <option>公司与商业法务</option>
+                <option>家事与离婚</option>
+                <option>遗嘱与遗产规划</option>
+                <option>刑事辩护</option>
+                <option>劳资与雇佣</option>
+                <option>债务与破产</option>
+                <option>翻译与认证</option>
+                <option>公司秘书与商标</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <button type="submit" class="form-submit" style="width: 100%; padding: 12px; background: var(--primary-color, #1a365d); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px;">提交信息 SUBMIT</button>
+          </form>
+          <div id="form-success" style="display: none; text-align: center; padding: 20px; background: #f0fdf4; color: #16a34a; border-radius: 8px; margin-top: 15px;">
+            <h3>提交成功！</h3>
+            <p>我们已收到您的咨询，专员会尽快与您联系。</p>
           </div>
           <div class="form-group">
             <label>简述事由 Message</label>
